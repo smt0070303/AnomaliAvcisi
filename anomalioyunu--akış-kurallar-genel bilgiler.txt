@@ -1,0 +1,110 @@
+OYUN TASARIM DOKÜMANI: GECE NÖBETİ - LANETLİ MİRAS
+===================================================
+
+[PROJE: C# MASAÜSTÜ ANOMALİ BULMA OYUNU]
+
+---------------------------------------------------
+
+I. OYUNUN HİKAYESİ VE KURGUSU
+-----------------------------
+
+ARKA PLAN:
+Yüzyıllardır ailenize ait olan "Blackwood Şatosu", fiziksel olarak normal görünse de, gece 00:00'dan sonra davetsiz misafirleri vardır. Bu durum, şatoda her gece 00:00'da başlayan ve şafak sökene kadar süren "Varlık Kayması" olaylarına yol açar. Kayma, gerçekliği büker, nesnelerin fiziksel özelliklerini değiştirir.
+
+KARAKTERİN ROLÜ:
+Siz, şatonun son varisi ve muhafızısınız. Göreviniz, şatoyu lanete teslim etmek yerine, her gece nöbete kalkarak lanetin neden olduğu anomalileri tespit etmek ve "mühürlemektir". Başarısızlık akıl sağlını yavaşça kaybederek ölmenize sebep olur.
+
+AMAÇ:
+Verilen 360 saniye (Oyun İçi 6 Saat) içinde, her odadaki tüm anomalileri bulmak ve Akıl Sağlığını %0'a düşürmemektir.
+
+ATMOSFER:
+Gotik, gerilim ve gizem. Oyuncu, karanlık ve sessiz odalarda, sadece kendi hafızasına ve fenerinin ışığına güvenmek zorundadır.
+
+---------------------------------------------------
+
+II. OYUN AKIŞI (GAME FLOW)
+--------------------------
+
+Oyun, her seviyede (oda) dört ardışık aşamadan oluşur:
+
+AŞAMA 1: GİRİŞ VE HAZIRLIK (LOBİ)
+- Kullanıcı, ana menüden "Nöbete Başla" seçeneği ile oyuna girer.
+- Açık olan en yüksek seviye (oda) seçilir (Örn: Seviye 1 - Giriş Holü).
+- UI: Skor tablosu ve genel bilgiler ekranda görünür.
+
+AŞAMA 2: GÖZLEM (HAFIZA TESTİ)
+- Durum: Odanın "Normal" (anomali içermeyen) hali görüntülenir.
+- Görev: Ekranda "Hafızana kazı. Değişim başlıyor..." uyarısı belirir.
+- Süre: Oyuncunun odayı ezberlemesi için 30 saniye verilir. Bu süre zarfında tıklama yapılamaz.
+
+AŞAMA 3: GECE YARISI (DEĞİŞİM ANI)
+- Efekt: Ekran 2 saniyeliğine kararır. Gecenin başlangıcını belirten güçlü bir gong sesi duyulur.
+
+AŞAMA 4: ARINDIRMA (AV BAŞLIYOR)
+- Durum: Oda, anomalilerle birlikte tekrar görünür. Normal resim ortadan kalkmıştır.
+- Sayaç: Oyun içi saat 00:00'dan itibaren hızla ilerlemeye başlar.
+- Görev: Oyuncu, hafızasına güvenerek değişen noktalara tıklamalıdır.
+- Bitiş: Tüm anomaliler 06:00'dan önce bulunursa Seviye Başarılı; süre dolarsa veya Akıl Sağlığı %0 olursa OYUN BİTTİ.
+
+---------------------------------------------------
+
+III.KURAL SETİ
+-----------------------
+
+1. ZAMAN KURALI:
+- Başlangıç: 00:00 AM. Bitiş: 06:00 AM.
+- Hız: Gerçekte 1 saniye = Oyunda 1 dakika. Toplam gerçek süre sınırı: 360 saniye (6 dakika).
+- Kaybetme: Süre (06:00) dolduğunda hala bulunmamış anomali varsa.
+
+2. AKIL SAĞLIĞI (SANITY) SİSTEMİ:
+- Başlangıç: %100.
+- Yanlış Tıklama Cezası: -%15 Akıl Sağlığı.
+- Kritik Seviye: %20 altına düşünce ekran bulanıklaşır ve imleç titremeye başlar.
+- Kaybetme: Akıl Sağlığı %0'a düştüğünde karakter delirdiği için.
+
+3. HATA VE CEZA:
+- Hata Yönetimi (Spam Koruması): Tıklamalar arasında 0.5 saniye bekleme süresi (Cooldown) zorunludur.
+- Görsel Geri Bildirim: Hatalı tıklamada ekran anlık kırmızı flaş efekti verir ve kalp atışı sesi duyulur.
+
+4. SEVİYE İLERLEMESİ:
+- Her seviye başarılı tamamlandığında yeni bir oda açılır (Örn: Giriş Holü -> Yemek Salonu -> Kütüphane -> Mahzen).
+- İlerleyen seviyelerde anomali sayısı artar ve anomaliler daha zor (küçük, mantık dışı) hale gelir.
+
+---------------------------------------------------
+
+IV. ANOMALİ TÜRLERİ VE PUANLAMA
+------------------------------
+
+Doğru tespit edilen her anomali için puan kazanılır.
+
+| Anomali Türü | Açıklama | Puan Değeri | Seviyede Görülme Oranı |
+| :----------- | :------- | :---------- | :--------------------- |
+| Eşya Kaybı   | Var olan bir nesnenin silinmesi/yok olması. | +50 Puan  | Yüksek |
+| Konum Hatası | Nesnenin yeri, pozisyonu veya rengi değişir. | +75 Puan  | Orta |
+| Mimari Hata  | Odanın fiziksel yapısında imkansız bir değişim. | +120 Puan | Düşük |
+| Varlık (Gölgeler)| Olmaması gereken ürkütücü bir silüet/göz belirir. | +150 Puan | Düşük (Kritik) |
+
+---------------------------------------------------
+
+V. İPUCU SİSTEMİ (YARDIM)
+--------------------------
+
+- Hak: Oyuncunun her bölümde yalnızca **1 İpucu Hakkı** vardır.
+- Kullanım: Ekranda "İpucu Kullan" butonuna basılır.
+- Etki: Bulunmamış rastgele bir anomali, 2 saniyeliğine yavaşça yanıp sönen bir ışık (parıltı) ile işaretlenir.
+- Bedel: Bölüm sonunda kazanılacak toplam puandan **-200 Puan** düşer.
+
+---------------------------------------------------
+
+VI. SEVİYE İLERLEME ÖRNEĞİ (ODA YAPISI)
+--------------------------------------
+
+Her başarılı nöbet (seviye) sonrası karakter şatonun derinliklerine inmeye başlar.
+
+| Seviye | Oda Adı | Odak Noktası / Zorluk Mekaniği | Anomali Sayısı | Gözlem Süresi |
+| :--- | :--- | :--- | :--- | :--- |
+| **1** | **Giriş Holü** | Geniş alan, büyük eşyalar, kolay fark edilir anomaliler. | 3 | 15 saniye |
+| **2** | **Yemek Salonu**| Detay yoğunluğu artar (tabaklar, çatallar, mumlar). Küçük eşya anomalileri başlar. | 5 | 12 saniye |
+| **3** | **Davet Salonu**| Yüksek desenli yüzeyler (halı, perdeler). Görsel gürültü içinde fark bulma. | 7 | 10 saniye |
+| **4** | **Kütüphane** | Renk ve konum anomalilerinin zirvesi. Yüzlerce kitap arasında yanlış renkte veya yanlış rafta kitap bulma. | 8 | 10 saniye |
+| **5** | **Mahzen** | **Özel Mekanik: Karanlık.** Oyuncu sadece mouse imlecinin etrafındaki küçük bir alanda görebilir (Fener Efekti). Kaybolan eşyaları karanlıkta tarama. | 6 | 15 saniye |
